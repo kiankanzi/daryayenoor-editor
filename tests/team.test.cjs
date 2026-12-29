@@ -1,7 +1,7 @@
 const {run,sleep}=require('./lib.cjs');
 run(9623,{},async({ev,shot})=>{
  const ok=(n,v)=>console.log(v===true?'ok  ':'FAIL',n,v===true?'':JSON.stringify(v));
- await ev(`document.querySelector('dialog')?.close();window.S=A.surface;window.T=(await import('/js/core/team.js')).team;window.Sh=await import('/js/features/sharing.js');
+ await ev(`document.querySelector('dialog')?.close();window.S=A.surface;window.T=(await import('./js/core/team.js')).team;window.Sh=await import('./js/features/sharing.js');
  const dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)));window.G={files:{},blobs:{},n:0,priv:true,write:true,down:false,log:[],hosts:new Set()};const real=window.fetch;
  G.put=(id,o)=>{const sha='sha'+(++G.n);G.blobs[sha]=JSON.stringify(o);G.files[id]=sha;return sha};
  window.fetch=async(u,o={})=>{u=String(u);if(!/^https:/.test(u))return real(u,o);G.hosts.add(new URL(u).host);G.log.push((o.method||'GET')+' '+u.replace('https://api.github.com/repos/',''));if(G.down)throw new TypeError('x');const R=(s,b)=>new Response(b===undefined?null:typeof b==='string'?b:JSON.stringify(b),{status:s});

@@ -16,7 +16,7 @@ run(9625,{},async({t,ev,shot,go,size})=>{
   console.log('   ',n,await ev(`const d=document.documentElement;return 'overflow '+(d.scrollWidth-d.clientWidth)+' inner '+(S.doc.documentElement.scrollWidth-S.doc.documentElement.clientWidth)`))}
  await ev(`document.querySelector('#swap').click();return 1`);await sleep(500);await shot('44-phone-tools');
  await ev(`document.querySelector('#tabs button').click();return 1`);await sleep(500);await shot('45-phone-seo');
- await ev(`(await import('/js/features/cta.js')).ctaGallery();return 1`);await sleep(1800);await shot('46-phone-cta');
+ await ev(`(await import('./js/features/cta.js')).ctaGallery();return 1`);await sleep(1800);await shot('46-phone-cta');
  await ev(`document.querySelector('dialog').close();const b=[...document.querySelectorAll('#top button')].find(b=>/Articles|مقاله/.test(b.textContent+b.title));b.click();return 1`);await sleep(600);await shot('47-phone-library');
  await ev(`for(const d of await St.store.all())await St.store.del(d.id);return 1`);
 });
