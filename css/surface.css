@@ -1,0 +1,35 @@
+/* Only what the editor needs on top of the site's own styles: hints, selection and highlights. None of it reaches the published code. */
+html{overflow-y:auto;scroll-behavior:smooth}
+body{padding-bottom:45vh;min-height:100vh}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.page.container{padding-top:4px}
+.inner-page-banner{margin-top:16px;cursor:default;background-color:#5b6f8f}
+[contenteditable]{outline:none}
+#title{min-width:6ch;border-radius:6px}
+#title:focus,#intro:focus{box-shadow:0 0 0 2px rgba(123,32,142,.45)}
+#title:empty::before,#intro:empty::before{content:attr(data-hint);opacity:.62;font-weight:400;unicode-bidi:plaintext}
+#intro{border-radius:4px;min-height:1.6em}
+#body{min-height:50vh;caret-color:#7b208e}
+#body>p:only-child:has(>br:only-child)::before{content:attr(data-hint);color:#8b8f99;position:absolute;pointer-events:none}
+#body a{cursor:text}
+#body iframe{pointer-events:none}
+#body [data-sel],#body .ratio[data-sel],#body .article-toc[data-sel]{outline:2px solid #7b208e;outline-offset:3px}
+#body img[data-pending]{outline:2px dashed #b45309;outline-offset:2px;min-height:90px;min-width:160px;background:#fff7e8}
+#body img{cursor:pointer}
+#body .article-toc,#body .cta-box{cursor:pointer;user-select:none}
+#body .cta-box a{cursor:pointer}
+#body .article-toc ul{margin-bottom:0}
+#body h2 [id^=section-]{color:inherit}
+#body.is-drop{box-shadow:0 0 0 3px rgba(1,72,160,.35)}
+::highlight(issue){background-color:#ffdf8c;color:#3b2a00}
+::highlight(phrase){background-color:#d6e4f7;color:#0b2f5e}
+::highlight(focus){background-color:#ffb84d;color:#3b2000}
+/* the gallery of calls to action */
+body.cta-stage{min-height:0;padding:0;background:#fff}
+.cta-list{padding:4px 26px 26px;display:flow-root;font-size:16px}
+.cta-group{font-size:21px;font-weight:700;margin:26px 0 0;color:#333}
+.cta-item{padding:16px 0 4px;border-bottom:1px solid #dde1e9}
+.cta-head{display:flex;align-items:center;gap:14px;font-size:17px}.cta-head b{font-weight:500;color:#333}.cta-head span{flex:1;color:#5d6370;font-size:15px;text-align:start!important}
+.cta-head button{border:0;border-radius:9px;background:#7b208e;color:#fff;padding:7px 22px;font:inherit;cursor:pointer}.cta-head button:hover{background:#5f176f}.cta-head button:focus-visible{outline:3px solid #0148a0;outline-offset:2px}
+.cta-look{cursor:pointer}.cta-look .cta-box{margin:18px 0!important}.cta-look a{cursor:pointer}
+.cta-look:hover{outline:2px solid #7b208e;outline-offset:-6px;border-radius:30px}

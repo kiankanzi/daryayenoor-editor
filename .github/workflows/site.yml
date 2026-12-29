@@ -1,0 +1,49 @@
+# Publishes the editor to GitHub Pages: after every change, every night with the site's newest articles, or by hand (Actions > Publish > Run workflow).
+name: Publish
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '40 0 * * *' # 04:10 in Tehran
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # When the clinic's site does not answer, the last good article list stays in use.
+      - name: Read the newest articles
+        id: articles
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: node tools/build-index.mjs
+      - name: Keep the new list
+        if: steps.articles.outcome == 'success'
+        run: |
+          git add data
+          if ! git diff --cached --quiet -I '^."built"'; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -qm 'Update article list'
+            git push
+          fi
+      - name: Collect the pages
+        run: mkdir _site && cp -r index.html css js data site _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+      - id: deploy
+        uses: actions/deploy-pages@v4

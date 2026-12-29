@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https: http: data: blob:; connect-src 'self' https://api.github.com; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<title>میز نگارش دریای نور</title>
+<link rel="icon" href="css/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site/css/font.css">
+<link rel="stylesheet" href="css/app.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body class="loading">
+<header id="top">
+  <span id="brand"></span>
+  <button type="button" id="lib" class="btn"></button>
+  <button type="button" id="name"></button>
+  <span id="state" role="status"></span><span id="words"></span>
+  <span class="spring"></span>
+  <button type="button" id="lang" class="btn quiet"></button>
+  <button type="button" id="teamset" class="btn quiet" hidden></button>
+  <button type="button" id="share" class="btn"></button>
+  <button type="button" id="go" class="btn main"></button>
+</header>
+<div id="bar" role="toolbar"></div>
+<main id="stage">
+  <div id="canvas"><iframe id="page" title="page"></iframe><div id="ctx" hidden></div></div>
+  <aside id="side"><div id="tabs" role="tablist"></div><div id="panel" role="tabpanel" tabindex="-1"></div></aside>
+</main>
+<button type="button" id="swap" class="btn main"></button>
+<div id="toasts" role="status" aria-live="polite"></div>
+</body>
+</html>
